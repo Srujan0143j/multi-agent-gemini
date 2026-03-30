@@ -2,8 +2,9 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from google import genai
 from fastapi.responses import HTMLResponse
+import os
 
-client = genai.Client(api_key="AIzaSyC4ua6UQepLc3AssIJf-0SRCJWS1G6rtgk")
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 app = FastAPI()
 

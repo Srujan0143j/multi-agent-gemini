@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Assistant</title>
+</head>
+<body style="text-align:center; font-family:Arial; margin-top:100px;">
+
+<h2>🤖 Multi-Agent Assistant</h2>
+
+<input id="input" placeholder="Enter task..." style="padding:10px; width:300px;">
+<button onclick="send()" style="padding:10px;">Run</button>
+
+<pre id="output" style="margin-top:20px;"></pre>
+
+<script>
+async function send() {
+    const output = document.getElementById("output");
+    const query = document.getElementById("input").value;
+
+    if (!query) {
+        output.innerText = "⚠️ Enter something first";
+        return;
+    }
+
+    try {
+        let res = await fetch("/chat", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ query: query })
+        });
+
+        if (!res.ok) {
+            throw new Error("Server error: " + res.status);
+        }
+
+        let data = await res.json();
+        output.innerText = data.response || "No response";
+
+    } catch (err) {
+        output.innerText = "❌ Error: " + err.message;
+        console.log(err);
+    }
+}
+</script>
+
+</body>
+</html>
